@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ชำระเงิน - Chiangsaen Team</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-dark: #0a0a0a; --bg-card: #161616; --bg-input: #222; --brand-red: #d32f2f; --text-main: #f8f9fa; --text-muted: #9ca3af; --border-color: #2a2a2a; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Sarabun', sans-serif; background-color: var(--bg-dark); color: var(--text-main); padding-top: 80px; }
+        
+        .navbar { position: fixed; top: 0; width: 100%; background: rgba(10, 10, 10, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); z-index: 100; }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Kanit', sans-serif; font-size: 24px; font-weight: 600; color: #fff; text-decoration: none; }
+        .logo .dot { color: var(--brand-red); }
+
+        .container { max-width: 800px; margin: 40px auto; padding: 0 24px; }
+        .page-title { font-family: 'Kanit', sans-serif; font-size: 32px; margin-bottom: 24px; text-align: center; }
+        
+        .card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 32px; margin-bottom: 24px; }
+        .card h3 { font-family: 'Kanit', sans-serif; font-size: 20px; margin-bottom: 16px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; }
+        
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 14px; color: var(--text-muted); margin-bottom: 8px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; background: var(--bg-input); border: 1px solid var(--border-color); border-radius: 8px; color: #fff; font-family: inherit; }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--brand-red); }
+        
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+
+        .qr-section { text-align: center; padding: 24px; background: #fff; border-radius: 12px; margin-bottom: 24px; }
+        .qr-section img { width: 200px; height: 200px; object-fit: contain; }
+        .qr-section p { color: #333; font-weight: bold; margin-top: 12px; }
+
+        .slip-upload { border: 2px dashed var(--border-color); border-radius: 12px; padding: 32px; text-align: center; cursor: pointer; transition: all 0.2s; }
+        .slip-upload:hover { border-color: var(--brand-red); }
+        .slip-upload input { display: none; }
+        
+        .btn-submit { width: 100%; padding: 16px; background: var(--brand-red); color: #fff; border: none; border-radius: 8px; font-family: 'Kanit', sans-serif; font-size: 18px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+        .btn-submit:hover { background: #b71c1c; }
+
+        .checkbox-group { display: flex; align-items: center; gap: 10px; margin-top: 16px; cursor: pointer; }
+        .checkbox-group input { width: auto; transform: scale(1.2); accent-color: var(--brand-red); cursor: pointer; }
+        .checkbox-group label { margin-bottom: 0; cursor: pointer; }
+
+        .group-toggle { display: flex; gap: 10px; margin-bottom: 12px; }
+        .group-btn { flex: 1; padding: 12px; background: var(--bg-input); border: 1px solid var(--border-color); color: #fff; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 16px; transition: all 0.2s; }
+        .group-btn.active { background: var(--brand-red); border-color: var(--brand-red); }
+        .number-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+        .number-btn { padding: 10px; background: var(--bg-input); border: 1px solid var(--border-color); color: #fff; border-radius: 8px; cursor: pointer; font-weight: 500; transition: all 0.2s; }
+        .number-btn:hover { border-color: var(--brand-red); }
+        .number-btn.active { background: var(--brand-red); border-color: var(--brand-red); }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Chiangsaen<span class="dot">.</span></a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">ชำระเงิน</h1>
+
+        <!-- 1. ข้อมูลผู้สั่ง & คณะสี -->
+        <div class="card">
+            <h3>1. ข้อมูลผู้สั่ง & คณะสี</h3>
+            <div class="form-group">
+                <label>ชื่อ-นามสกุล (แก้ไขได้)</label>
+                <input type="text" id="fullName" placeholder="พิมพ์ชื่อ-นามสกุลจริงของคุณ">
+            </div>
+            <div class="form-group">
+                <label>อีเมล</label>
+                <input type="email" id="email" readonly style="background: #111; color: #666; cursor: not-allowed;">
+            </div>
+            
+            <div class="form-group">
+                <label>คณะสี</label>
+                <select id="teamColor" onchange="handleTeamChange()">
+                    <option value="">-- เลือกคณะสี --</option>
+                    <option value="เชียงแสน">เชียงแสน (แดง)</option>
+                    <option value="สุโขทัย">สุโขทัย (ฟ้า)</option>
+                    <option value="อยุธยา">อยุธยา (ชมพู)</option>
+                    <option value="อู่ทอง">อู่ทอง (ม่วง)</option>
+                    <option value="รัตนโกสินทร์">รัตนโกสินทร์ (เขียว)</option>
+                </select>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label>ระดับชั้น</label>
+                    <!-- 🆕 เพิ่ม onchange เพื่อให้เมนูห้องเรียนเปลี่ยนตาม -->
+                    <select id="gradeLevel" onchange="handleGradeChange()">
+                        <option value="">-- เลือกระดับชั้น --</option>
+                        <option value="ม.ต้น">มัธยมศึกษาตอนต้น</option>
+                        <option value="ม.ปลาย">มัธยมศึกษาตอนปลาย</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="classRoomGroup">
+                    <label>ห้องเรียน</label>
+                    
+                    <!-- Dropdown สำหรับคณะเชียงแสน (จะถูกกรองด้วย JS) -->
+                    <select id="classRoomSelect" style="display:none;">
+                        <option value="">-- เลือกห้องเรียน --</option>
+                        <!-- ตัวเลือกจะถูกเจนด้วย JS ตามระดับชั้น -->
+                    </select>
+
+                    <!-- ช่องพิมพ์ สำหรับสีอื่นๆ -->
+                    <input type="text" id="classRoomInput" placeholder="เช่น 1/5, 4/3" style="display:none;">
+                </div>
+            </div>
+
+            <!-- ระบบเลือกเลขที่แบบ ก / ข -->
+            <div class="form-group">
+                <label>เลขที่</label>
+                <div class="group-toggle">
+                    <button type="button" class="group-btn" id="btnGroupA" onclick="selectGroup('ก')">กลุ่ม ก.</button>
+                    <button type="button" class="group-btn" id="btnGroupB" onclick="selectGroup('ข')">กลุ่ม ข.</button>
+                </div>
+                <div class="number-grid" id="numberGrid" style="display: none;">
+                    <!-- ปุ่มเลข 1-20 จะถูกเจนด้วย JS -->
+                </div>
+                <input type="hidden" id="classNumber" value="">
+            </div>
+        </div>
+
+        <!-- 2. ข้อมูลสกรีน & PIN -->
+        <div class="card">
+            <h3>2. รายละเอียดสกรีน</h3>
+            <div class="checkbox-group">
+                <input type="checkbox" id="noPrintName" onchange="togglePrintName()">
+                <label for="noPrintName">ไม่ต้องการสกรีนชื่อ</label>
+            </div>
+
+            <div id="printNameFields" style="margin-top: 16px;">
+                <div class="row">
+                    <div class="form-group">
+                        <label>ชื่อสกรีน (ภาษาอังกฤษ)</label>
+                        <input type="text" id="backName" placeholder="พิมพ์ชื่อที่ต้องการสกรีน">
+                    </div>
+                    <div class="form-group">
+                        <label>เบอร์สกรีน</label>
+                        <input type="text" id="backNumber" placeholder="เช่น 07, 99" maxlength="3">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 16px;">
+                <label>ตั้งรหัส PIN 4 หลัก (สำหรับติดตามสถานะกรณีฉุกเฉิน)</label>
+                <input type="text" id="customerPin" inputmode="numeric" maxlength="4" placeholder="เช่น 1234">
+            </div>
+        </div>
+
+        <!-- 3. ชำระเงิน -->
+        <div class="card">
+            <h3>3. ชำระเงินผ่าน QR Code</h3>
+            <div class="qr-section">
+                <img src="https://i.postimg.cc/vZ4ZN1Jx/504428EA-93A3-42BB-9D2A-A77FFF80C997.jpg" alt="QR Code">
+                <p>สแกนจ่ายผ่านธนาคาร กสิกรไทย<br>บัญชี: น.ส.สุจิตตา อุทัยมา<br>เลขบัญชี: 169-1-44534-4</p>
+            </div>
+            <div class="form-group">
+                <label>แนบสลิปการโอนเงิน</label>
+                <label class="slip-upload">
+                    <input type="file" id="slipInput" accept="image/*" onchange="previewSlip(event)">
+                    <div id="uploadText">คลิกเพื่ออัปโหลดรูปสลิป</div>
+                    <img id="slipPreview" style="display:none; max-width: 100%; max-height: 200px; margin-top: 12px; border-radius: 8px;">
+                </label>
+            </div>
+        </div>
+
+        <button class="btn-submit" onclick="submitOrder()">ยืนยันการสั่งซื้อ</button>
+    </div>
+
+    <script>
+        let selectedGroup = "";
+
+        // 🆕 ข้อมูลห้องเรียนแยกตามระดับชั้น
+        const roomsData = {
+            "ม.ต้น": ["ม.1/5", "ม.1/6", "ม.1/15", "ม.1/16", "ม.2/4", "ม.2/9", "ม.2/10", "ม.3/3", "ม.3/13", "ม.3/14"],
+            "ม.ปลาย": ["ม.4/3", "ม.4/7", "ม.4/8", "ม.5/1", "ม.5/6", "ม.5/7", "ม.5/16", "ม.6/3", "ม.6/10", "ม.6/11"]
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('googleUser'));
+            if (user) {
+                document.getElementById('fullName').value = user.name || "";
+                document.getElementById('email').value = user.email;
+            } else {
+                window.location.href = 'index.html';
+            }
+        });
+
+        // 🆕 ฟังก์ชันอัปเดต Dropdown ห้องเรียนตามระดับชั้น
+        function handleGradeChange() {
+            const grade = document.getElementById('gradeLevel').value;
+            const team = document.getElementById('teamColor').value;
+            const selectBox = document.getElementById('classRoomSelect');
+            
+            // ล้างตัวเลือกเก่าออกก่อน
+            selectBox.innerHTML = '<option value="">-- เลือกห้องเรียน --</option>';
+            
+            if (team === 'เชียงแสน' && roomsData[grade]) {
+                // ถ้าเป็นเชียงแสน ให้เจนตัวเลือกห้องเรียนตามระดับชั้น
+                roomsData[grade].forEach(room => {
+                    const option = document.createElement('option');
+                    option.value = room;
+                    option.textContent = room;
+                    selectBox.appendChild(option);
+                });
+                selectBox.style.display = 'block';
+                document.getElementById('classRoomInput').style.display = 'none';
+            } else {
+                selectBox.style.display = 'none';
+            }
+        }
+
+        function handleTeamChange() {
+            const team = document.getElementById('teamColor').value;
+            const selectBox = document.getElementById('classRoomSelect');
+            const inputBox = document.getElementById('classRoomInput');
+
+            if (team === 'เชียงแสน') {
+                // ถ้าเป็นเชียงแสน ให้เรียกใช้ฟังก์ชันกรองห้องเรียน
+                handleGradeChange();
+                // ถ้ายังไม่เลือกระดับชั้น ให้ซ่อนไปก่อน
+                if (!document.getElementById('gradeLevel').value) {
+                    selectBox.style.display = 'none';
+                }
+            } else {
+                // ถ้าเป็นสีอื่น ให้โชว์ช่องพิมพ์
+                selectBox.style.display = 'none';
+                inputBox.style.display = 'block';
+                inputBox.value = '';
+                selectBox.innerHTML = '<option value="">-- เลือกห้องเรียน --</option>';
+            }
+        }
+
+        function selectGroup(group) {
+            selectedGroup = group;
+            document.getElementById('btnGroupA').classList.toggle('active', group === 'ก');
+            document.getElementById('btnGroupB').classList.toggle('active', group === 'ข');
+            
+            const grid = document.getElementById('numberGrid');
+            grid.style.display = 'grid';
+            
+            let html = '';
+            for (let i = 1; i <= 20; i++) {
+                html += `<button type="button" class="number-btn" onclick="selectNumber('${group}.${i}', this)">${group}.${i}</button>`;
+            }
+            grid.innerHTML = html;
+            document.getElementById('classNumber').value = '';
+        }
+
+        function selectNumber(value, btnElement) {
+            document.getElementById('classNumber').value = value;
+            document.querySelectorAll('.number-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+        }
+
+        function togglePrintName() {
+            const isChecked = document.getElementById('noPrintName').checked;
+            const fields = document.getElementById('printNameFields');
+            if (isChecked) {
+                fields.style.display = 'none';
+                document.getElementById('backName').value = '';
+                document.getElementById('backNumber').value = '';
+            } else {
+                fields.style.display = 'block';
+            }
+        }
+
+        function previewSlip(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('slipPreview').src = e.target.result;
+                    document.getElementById('slipPreview').style.display = 'block';
+                    document.getElementById('uploadText').textContent = 'เปลี่ยนรูปสลิป';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function submitOrder() {
+            const slip = document.getElementById('slipInput').files[0];
+            const fullName = document.getElementById('fullName').value.trim();
+            const teamColor = document.getElementById('teamColor').value;
+            const gradeLevel = document.getElementById('gradeLevel').value;
+            const pin = document.getElementById('customerPin').value;
+            const noPrint = document.getElementById('noPrintName').checked;
+            const backName = noPrint ? '' : document.getElementById('backName').value.trim();
+            const backNumber = noPrint ? '' : document.getElementById('backNumber').value.trim();
+            const classNumber = document.getElementById('classNumber').value;
+
+            let classRoom = '';
+            if (teamColor === 'เชียงแสน') {
+                classRoom = document.getElementById('classRoomSelect').value;
+            } else {
+                classRoom = document.getElementById('classRoomInput').value.trim();
+            }
+
+            if (!fullName) return alert('กรุณากรอกชื่อ-นามสกุล');
+            if (!teamColor) return alert('กรุณาเลือกคณะสี');
+            if (!gradeLevel) return alert('กรุณาเลือกระดับชั้น');
+            if (!classRoom) return alert('กรุณาระบุห้องเรียน');
+            if (!classNumber) return alert('กรุณาเลือกกลุ่มและเลขที่');
+            if (!noPrint && (!backName || !backNumber)) return alert('กรุณากรอกชื่อและเบอร์สกรีน หรือติ๊ก "ไม่ต้องการสกรีนชื่อ"');
+            if (pin.length !== 4) return alert('กรุณากรอก PIN 4 หลัก');
+            if (!slip) return alert('กรุณาแนบสลิปการโอนเงิน');
+
+            alert('บันทึกออเดอร์สำเร็จ!');
+            window.location.href = 'my-orders.html'; 
+        }
+    </script>
+</body>
+</html>

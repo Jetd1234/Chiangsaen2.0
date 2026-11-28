@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ออเดอร์ของฉัน - Chiangsaen Team</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-dark: #0a0a0a; --bg-card: #161616; --brand-red: #d32f2f; --text-main: #f8f9fa; --text-muted: #9ca3af; --border-color: #2a2a2a; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Sarabun', sans-serif; background-color: var(--bg-dark); color: var(--text-main); padding-top: 80px; }
+        .navbar { position: fixed; top: 0; width: 100%; background: rgba(10, 10, 10, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); z-index: 100; }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Kanit', sans-serif; font-size: 24px; font-weight: 600; color: #fff; text-decoration: none; }
+        .logo .dot { color: var(--brand-red); }
+        .container { max-width: 800px; margin: 40px auto; padding: 0 24px; }
+        .page-title { font-family: 'Kanit', sans-serif; font-size: 32px; margin-bottom: 24px; text-align: center; }
+        .order-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 24px; margin-bottom: 16px; }
+        .order-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 16px; margin-bottom: 16px; }
+        .order-id { font-family: 'Kanit', sans-serif; font-weight: 600; color: var(--brand-red); font-size: 18px; }
+        .order-status { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .status-pending { background: rgba(255, 193, 7, 0.1); color: #ffc107; border: 1px solid #ffc107; }
+        .order-details { display: flex; gap: 16px; }
+        .order-details img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; }
+        .detail-text p { margin-bottom: 4px; font-size: 14px; color: var(--text-muted); }
+        .detail-text strong { color: var(--text-main); }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Chiangsaen<span class="dot">.</span></a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">ออเดอร์ของฉัน</h1>
+        <div class="order-card">
+            <div class="order-header">
+                <div class="order-id">CS69-0044</div>
+                <div class="order-status status-pending">รอตรวจสอบสลิป</div>
+            </div>
+            <div class="order-details">
+                <img src="https://i.ibb.co/rf4K2Jkt/S-13025282.jpg" alt="Product">
+                <div class="detail-text">
+                    <p>สินค้า: <strong>เสื้อสี (Size M)</strong></p>
+                    <p>ยอดชำระ: <strong>฿289</strong></p>
+                    <p>วันที่สั่ง: <strong>28 พ.ย. 2026</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
